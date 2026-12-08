@@ -1,7 +1,7 @@
 {
   "enabled": true,
-  "startHour": 3,
-  "endHour": 7,
+  "startHour": 0,
+  "endHour": 24,
   "timezone": "Asia/Karachi",
-  "blockedCountries": ["PK"]
+  "blockedCountries": [""]
 }
