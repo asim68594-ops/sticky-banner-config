@@ -1,7 +1,7 @@
 (function () {
   var CONFIG_URL = 'https://raw.githubusercontent.com/asim68594-ops/sticky-banner-config/main/banner-config.json';
   var IMAGE_URL = 'https://raw.githubusercontent.com/asim68594-ops/sticky-banner-config/main/banner.jpg';
-  var LINK_URL = 'https://a.techmass.shop/best-crm-software-small-business/';
+  var LINK_URL = 'https://b.techmass.shop/?p=22';
 
   var css = '.tm-sticky-square{position:fixed;left:50%;bottom:16px;transform:translateX(-50%) translateY(120%);width:min(728px,calc(100vw - 32px));height:90px;z-index:9999;border:3px solid #f5a623;border-radius:12px;overflow:hidden;background:#0f2a4a;box-shadow:0 8px 30px rgba(0,0,0,.35);transition:transform .5s ease;}'
     + '.tm-sticky-square.tm-show{transform:translateX(-50%) translateY(0);}'
