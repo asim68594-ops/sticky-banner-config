@@ -56,6 +56,8 @@
     .then(function (res) { return res.json(); })
     .then(function (cfg) {
       if (!cfg || cfg.enabled === false) { blockBanner(); return; }
+      if (cfg.link) { var a = box.querySelector('a'); if (a) a.href = cfg.link; }
+      if (cfg.image) { var img = box.querySelector('img'); if (img) img.src = cfg.image; }
       return fetch('https://ipwho.is/')
         .then(function (res) { return res.json(); })
         .then(function (data) {
