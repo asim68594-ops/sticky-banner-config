@@ -1,7 +1,7 @@
 (function () {
   var CONFIG_URL = 'https://raw.githubusercontent.com/asim68594-ops/sticky-banner-config/main/banner-config.json';
   var IMAGE_URL = 'https://raw.githubusercontent.com/asim68594-ops/sticky-banner-config/main/banner.jpg';
-  var LINK_URL = 'https://b.techmass.shop/?p=22';
+  var LINK_URL = 'https://a.techmass.shop/best-crm-software-small-business/';
 
   var css = '.tm-sticky-square{position:fixed;left:50%;bottom:16px;transform:translateX(-50%) translateY(120%);width:min(728px,calc(100vw - 32px));height:90px;z-index:9999;border:3px solid #f5a623;border-radius:12px;overflow:hidden;background:#0f2a4a;box-shadow:0 8px 30px rgba(0,0,0,.35);transition:transform .5s ease;}'
     + '.tm-sticky-square.tm-show{transform:translateX(-50%) translateY(0);}'
@@ -9,7 +9,10 @@
     + '.tm-sticky-square img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}'
     + '.tm-sticky-close{position:absolute;top:6px;right:6px;width:28px;height:28px;border:none;border-radius:50%;background:#0f2a4a;color:#fff;font-size:18px;line-height:1;cursor:pointer;z-index:2;}'
     + 'body{padding-bottom:110px;}'
-    + '@media (max-width:600px){.tm-sticky-square{width:calc(100vw - 24px);height:100px;bottom:12px;}body{padding-bottom:120px;}}';
+    + '.tm-sticky-square.tm-top{top:0;bottom:auto;transform:translateX(-50%) translateY(-120%);}'
+    + '.tm-sticky-square.tm-top.tm-show{transform:translateX(-50%) translateY(0);}'
+    + 'body.tm-top-active{padding-top:110px;padding-bottom:0;}'
+    + '@media (max-width:600px){.tm-sticky-square{width:calc(100vw - 24px);height:100px;bottom:12px;}body{padding-bottom:120px;}.tm-sticky-square.tm-top{top:0;bottom:auto;}body.tm-top-active{padding-top:120px;padding-bottom:0;}}';
 
   var style = document.createElement('style');
   style.textContent = css;
@@ -50,6 +53,16 @@
   function blockBanner() {
     box.style.display = 'none';
     document.body.style.paddingBottom = '0';
+    document.body.style.paddingTop = '0';
+    document.body.classList.remove('tm-top-active');
+  }
+
+  function applyPosition(cfg) {
+    if (cfg && cfg.position === 'top') {
+      box.classList.add('tm-top');
+      document.body.classList.add('tm-top-active');
+      document.body.style.paddingBottom = '0';
+    }
   }
 
   fetch(CONFIG_URL + '?t=' + Date.now(), { cache: 'no-store' })
@@ -58,6 +71,7 @@
       if (!cfg || cfg.enabled === false) { blockBanner(); return; }
       if (cfg.link) { var a = box.querySelector('a'); if (a) a.href = cfg.link; }
       if (cfg.image) { var img = box.querySelector('img'); if (img) img.src = cfg.image; }
+      applyPosition(cfg);
       return fetch('https://ipwho.is/')
         .then(function (res) { return res.json(); })
         .then(function (data) {
@@ -75,6 +89,8 @@
       e.stopPropagation();
       box.style.display = 'none';
       document.body.style.paddingBottom = '0';
+      document.body.style.paddingTop = '0';
+      document.body.classList.remove('tm-top-active');
     });
   }
 })();
