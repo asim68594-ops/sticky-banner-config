@@ -1,7 +1,1 @@
-{
-  "enabled": true,
-  "startHour": 0,
-  "endHour": 24,
-  "timezone": "Asia/Karachi",
-  "blockedCountries": [""]
-}
+{"blockedCountries":[""],"enabled":true,"endHour":24,"image":"https://raw.githubusercontent.com/asim68594-ops/sticky-banner-config/main/banner.jpg","link":"https://a.techmass.shop/best-crm-software-small-business/","startHour":0,"timezone":"Asia/Karachi"}
