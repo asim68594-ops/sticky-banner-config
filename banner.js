@@ -1,4 +1,5 @@
 (function () {
+  function init() {
   var CONFIG_URL = 'https://raw.githubusercontent.com/asim68594-ops/sticky-banner-config/main/banner-config.json';
   var IMAGE_URL = 'https://raw.githubusercontent.com/asim68594-ops/sticky-banner-config/main/banner.jpg';
   var LINK_URL = 'https://a.techmass.shop/best-crm-software-small-business/';
@@ -92,5 +93,12 @@
       document.body.style.paddingTop = '0';
       document.body.classList.remove('tm-top-active');
     });
+  }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
   }
 })();
